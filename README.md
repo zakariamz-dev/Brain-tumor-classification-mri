@@ -1,4 +1,5 @@
 # Brain Tumor Classification Using Lightweight Deep Learning Models
+
 ## Classification des tumeurs cérébrales à l'aide de modèles légers de Deep Learning
 
 ---
@@ -47,20 +48,21 @@ The original dataset organization is preserved:
 - Training: 2,870 images.
 - Testing: 394 images.
 
-Directory structure:
+Dataset directory structure:
 
 ```text
-Training/
-├── glioma_tumor/
-├── meningioma_tumor/
-├── no_tumor/
-└── pituitary_tumor/
-
-Testing/
-├── glioma_tumor/
-├── meningioma_tumor/
-├── no_tumor/
-└── pituitary_tumor/
+Dataset/
+├── Training/
+│   ├── glioma_tumor/
+│   ├── meningioma_tumor/
+│   ├── no_tumor/
+│   └── pituitary_tumor/
+│
+└── Testing/
+    ├── glioma_tumor/
+    ├── meningioma_tumor/
+    ├── no_tumor/
+    └── pituitary_tumor/
 ```
 
 ### Français
@@ -83,7 +85,99 @@ La répartition originale du jeu de données est conservée :
 
 ---
 
-## 3. Models | Modèles utilisés
+## 3. Project Structure | Structure du projet
+
+The repository is organized into model architectures, training scripts, evaluation tools, dataset analysis utilities, benchmarking scripts, and Grad-CAM visualizations.
+
+Le dépôt est organisé autour des architectures de modèles, des scripts d'entraînement, des outils d'évaluation, de l'analyse des données, des tests de performance et des visualisations Grad-CAM.
+
+```text
+Brain-tumor-classification-mri/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── MODEL ARCHITECTURES
+│   ├── model.py
+│   ├── mobilenet_model.py
+│   └── main.py
+│
+├── MODEL TRAINING
+│   ├── train.py
+│   ├── train_mobilenet.py
+│   ├── train_resnet18.py
+│   └── finetune_mobilenet.py
+│
+├── MODEL EVALUATION
+│   ├── evaluate.py
+│   ├── evaluate_mobilenet.py
+│   ├── evaluate_resnet18.py
+│   └── test_model.py
+│
+├── EXPLAINABLE AI
+│   ├── gradcam.py
+│   └── gradcam_results/
+│       ├── GradCAM_Professional_300dpi.png
+│       ├── GradCAM_Professional.pdf
+│       └── gradcam_summary.csv
+│
+├── DATASET ANALYSIS
+│   ├── prepare_dataset.py
+│   ├── inspect_dataset.py
+│   ├── visualize_dataset.py
+│   ├── check_splits.py
+│   ├── check_duplicates.py
+│   ├── check_duplicates_summary.py
+│   ├── check_internal_duplicates.py
+│   ├── audit_data_leakage.py
+│   └── compare_images.py
+│
+├── PERFORMANCE BENCHMARKING
+│   ├── benchmark_final.py
+│   ├── benchmark_gpu_latency.py
+│   ├── benchmark_gpu_precise.py
+│   ├── benchmark_same_resolution.py
+│   ├── benchmark_models.py
+│   ├── compare_model_sizes.py
+│   ├── check_gpu.py
+│   └── check_mobilenet.py
+│
+└── VISUALIZATION RESULTS
+    ├── comparison_training_testing.png
+    ├── confusion_matrix.png
+    ├── confusion_matrix_mobilenet.png
+    ├── confusion_matrix_resnet18.png
+    └── dataset_visualization.png
+```
+
+### Main Components | Principaux composants
+
+| Component | Description |
+|---|---|
+| `model.py` | Custom LightweightCNN architecture |
+| `mobilenet_model.py` | MobileNetV3-Small model implementation |
+| `main.py` | Main project execution script |
+| `train.py` | LightweightCNN training |
+| `train_mobilenet.py` | MobileNetV3-Small training |
+| `train_resnet18.py` | ResNet18 training |
+| `finetune_mobilenet.py` | MobileNetV3-Small fine-tuning |
+| `evaluate.py` | LightweightCNN evaluation |
+| `evaluate_mobilenet.py` | MobileNetV3-Small evaluation |
+| `evaluate_resnet18.py` | ResNet18 evaluation |
+| `gradcam.py` | Grad-CAM visualization |
+| `gradcam_results/` | Generated Grad-CAM figures and summary |
+| `prepare_dataset.py` | Dataset preparation |
+| `audit_data_leakage.py` | Data leakage investigation |
+| `benchmark_*.py` | Model performance benchmarking |
+| `requirements.txt` | Python dependencies |
+| `.gitignore` | Git exclusion rules |
+
+**Important:** The original MRI dataset directories (`Training/` and `Testing/`), the virtual environment (`.venv/`), and trained model checkpoints (`.pth` and `.pt`) are excluded from this GitHub repository.
+
+---
+
+## 4. Models | Modèles utilisés
 
 ### English
 
@@ -107,7 +201,7 @@ LightweightCNN constitue le modèle proposé, tandis que MobileNetV3-Small et Re
 
 ---
 
-## 4. Experimental Results | Résultats expérimentaux
+## 5. Experimental Results | Résultats expérimentaux
 
 ### English
 
@@ -135,7 +229,7 @@ Les résultats suivants ont été obtenus sur le jeu de données Testing :
 | MobileNetV3-Small | 76,40 % | 75,69 % | 74,14 % |
 | ResNet18 | 58,38 % | 57,67 % | 54,98 % |
 
-LightweightCNN présente la taille de modèle la plus réduite parmi les architectures évaluées, avec environ 93 988 paramètres et un fichier de poids de 0,37 MB.
+LightweightCNN présente la taille de modèle la plus réduite parmi les architectures évaluées, avec 93 988 paramètres et un fichier de poids de 0,37 MB.
 
 MobileNetV3-Small obtient les meilleures performances de classification parmi les trois modèles évalués.
 
@@ -143,7 +237,7 @@ Ces résultats mettent en évidence le compromis entre la compacité du modèle 
 
 ---
 
-## 5. Technologies | Technologies utilisées
+## 6. Technologies | Technologies utilisées
 
 ### English
 
@@ -177,7 +271,7 @@ Le projet repose sur les technologies et bibliothèques suivantes :
 
 ---
 
-## 6. Installation | Installation
+## 7. Installation | Installation
 
 ### English
 
@@ -239,7 +333,7 @@ https://pytorch.org/get-started/locally/
 
 ---
 
-## 7. Execution | Exécution du projet
+## 8. Execution | Exécution du projet
 
 ### English
 
@@ -319,7 +413,7 @@ Certains scripts d'évaluation et de visualisation nécessitent les fichiers de 
 
 ---
 
-## 8. Evaluation Metrics | Métriques d'évaluation
+## 9. Evaluation Metrics | Métriques d'évaluation
 
 ### English
 
@@ -357,13 +451,13 @@ Ces métriques fournissent des informations complémentaires sur les performance
 
 ---
 
-## 9. Research Scope and Limitations | Portée et limites de la recherche
+## 10. Research Scope and Limitations | Portée et limites de la recherche
 
 ### English
 
 This project is an academic research prototype for brain MRI image classification. It is not a clinically validated diagnostic system and must not be used to make medical decisions.
 
-The experiments revealed identical image files across the Training and Testing directories. This potential data leakage may affect the reliability of the evaluation results and should be considered when interpreting model performance.
+The experiments revealed 213 unique identical image contents shared between the Training and Testing directories. This potential data leakage may affect the reliability of the evaluation results and should be considered when interpreting model performance.
 
 The reported inference times are hardware-dependent benchmark measurements and do not represent validated deployment performance on mobile devices.
 
@@ -373,7 +467,7 @@ Grad-CAM visualizations provide an interpretation of image regions contributing 
 
 Ce projet constitue un prototype de recherche académique consacré à la classification d'images IRM cérébrales. Il ne s'agit pas d'un système de diagnostic cliniquement validé et il ne doit pas être utilisé pour prendre des décisions médicales.
 
-Les expériences ont révélé la présence de fichiers images identiques dans les répertoires Training et Testing. Cette possible fuite de données (*data leakage*) peut affecter la fiabilité des résultats d'évaluation et doit être prise en compte lors de l'interprétation des performances des modèles.
+Les expériences ont révélé 213 contenus d'images identiques partagés entre les répertoires Training et Testing. Cette possible fuite de données (*data leakage*) peut affecter la fiabilité des résultats d'évaluation et doit être prise en compte lors de l'interprétation des performances des modèles.
 
 Les temps d'inférence présentés dépendent du matériel utilisé et ne représentent pas des performances de déploiement validées sur des appareils mobiles.
 
@@ -381,12 +475,11 @@ Les visualisations Grad-CAM permettent d'interpréter les régions des images co
 
 ---
 
-## 10. Author and Academic Context | Auteur et contexte académique
+## 11. Author and Academic Context | Auteur et contexte académique
 
 **University:** Tokat Gaziosmanpaşa University  
 **Department:** Computer Engineering  
-**Course:** Derin Öğrenme ve Uygulamaları  
-**French course title:** Apprentissage profond et ses applications  
+**Course:** Apprentissage profond et ses applications  
 **Academic Year:** 2026–2027
 
 **Université :** Tokat Gaziosmanpaşa Üniversitesi  
