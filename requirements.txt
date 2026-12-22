@@ -1,0 +1,26 @@
+# ============================================================
+# Brain Tumor Classification Using Lightweight Deep Learning
+# Classification des tumeurs cérébrales à l'aide du Deep Learning
+# ============================================================
+
+# 1. Deep Learning Framework | Framework de Deep Learning
+torch
+torchvision
+
+# 2. Numerical Computing and Data Processing
+# Calcul numérique et traitement des données
+numpy
+pandas
+
+# 3. Machine Learning Utilities | Outils de Machine Learning
+scikit-learn
+
+# 4. Data Visualization | Visualisation des données
+matplotlib
+seaborn
+
+# 5. Image Processing | Traitement des images
+Pillow
+
+# 6. Progress Bars | Barres de progression
+tqdm

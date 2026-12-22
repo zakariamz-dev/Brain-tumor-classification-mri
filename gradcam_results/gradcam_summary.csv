@@ -1,0 +1,5 @@
+﻿image,true_class,predicted_class,confidence_percent,correct
+image(82).jpg,glioma_tumor,no_tumor,95.46,False
+image(123).jpg,meningioma_tumor,no_tumor,65.32,False
+image(101).jpg,no_tumor,no_tumor,81.36,True
+image(54).jpg,pituitary_tumor,no_tumor,71.48,False
