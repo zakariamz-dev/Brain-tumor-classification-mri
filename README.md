@@ -1,12 +1,19 @@
 # Brain Tumor Classification Using Lightweight Deep Learning Models
 
-### Classification des tumeurs cérébrales à l'aide de modèles légers de Deep Learning
+## Classification des tumeurs cérébrales à l'aide de modèles légers de Deep Learning
 
-<p align="center">
-  <strong>Tokat Gaziosmanpaşa University</strong><br>
-  Master's Programme in Computer Engineering<br>
-  Deep Learning and Applications — 2026–2027
-</p>
+---
+
+<div align="center">
+
+**Master's Project | Projet de Master**
+
+**Computer Engineering | Génie Informatique**
+
+Tokat Gaziosmanpaşa University  
+Tokat, Türkiye
+
+</div>
 
 ---
 
@@ -14,68 +21,68 @@
 
 ### English
 
-This academic project investigates the classification of brain MRI images into four categories:
+This Master's project investigates the classification of brain MRI images using deep learning, with a particular focus on lightweight neural network architectures suitable for resource-constrained environments.
 
-- Glioma
-- Meningioma
+The main objective is to develop and evaluate a compact Convolutional Neural Network (CNN) and compare its performance with two established architectures: MobileNetV3-Small and ResNet18.
+
+The models classify MRI images into four categories:
+
+- Glioma tumor
+- Meningioma tumor
 - No tumor
 - Pituitary tumor
 
-Three convolutional neural network architectures are compared:
-
-1. **LightweightCNN** — a compact CNN designed for this project.
-2. **MobileNetV3-Small** — a lightweight architecture initialized with pretrained ImageNet weights.
-3. **ResNet18** — a residual network used as a reference model.
-
-The comparison considers classification performance, model complexity, checkpoint size, and GPU inference latency.
-
-This repository contains the source code, experiment scripts, evaluation utilities, visualizations, and project documentation. The original MRI dataset is not included in the repository.
+The evaluation considers classification performance, model complexity, checkpoint size, inference latency, and visual interpretability.
 
 ### Français
 
-Ce projet académique étudie la classification d'images cérébrales IRM en quatre catégories :
+Ce projet de Master porte sur la classification d'images IRM cérébrales à l'aide de techniques de Deep Learning, avec un intérêt particulier pour les architectures neuronales légères adaptées aux environnements disposant de ressources matérielles limitées.
 
-- Gliome
-- Méningiome
+L'objectif principal est de développer et d'évaluer un réseau de neurones convolutif compact (CNN), puis de comparer ses performances à celles de deux architectures reconnues : MobileNetV3-Small et ResNet18.
+
+Les modèles classifient les images IRM en quatre catégories :
+
+- Tumeur gliome
+- Tumeur méningiome
 - Absence de tumeur
 - Tumeur hypophysaire
 
-Trois architectures de réseaux de neurones convolutifs sont comparées :
-
-1. **LightweightCNN** — un CNN compact conçu dans le cadre de ce projet.
-2. **MobileNetV3-Small** — une architecture légère initialisée avec des poids pré-entraînés sur ImageNet.
-3. **ResNet18** — un réseau résiduel utilisé comme modèle de référence.
-
-La comparaison porte sur les performances de classification, la complexité des modèles, la taille des checkpoints et la latence d'inférence sur GPU.
-
-Ce dépôt contient le code source, les scripts expérimentaux, les outils d'évaluation, les visualisations et la documentation du projet. Le jeu de données IRM original n'est pas inclus dans le dépôt.
+L'évaluation porte sur les performances de classification, la complexité des modèles, la taille des fichiers de poids, la latence d'inférence et l'interprétabilité visuelle.
 
 ---
 
-## 2. Academic Context | Contexte académique
+## 2. Research Objectives | Objectifs de recherche
 
-| Information | Details |
-|---|---|
-| University | Tokat Gaziosmanpaşa University |
-| Department | Computer Engineering — Master's Program |
-| Course | Deep Learning and Applications |
-| Instructor | Assoc. Prof. Dr. Yasemin Çetin Kaya |
-| Location | Tokat, Türkiye |
-| Academic year | 2026–2027 |
-| Project period | December 2026 |
+The project aims to:
+
+1. Develop a lightweight CNN architecture for brain MRI classification.
+2. Compare the lightweight model with MobileNetV3-Small and ResNet18.
+3. Evaluate classification performance using Accuracy, Balanced Accuracy, and Macro F1-score.
+4. Analyze model complexity through parameter count and checkpoint size.
+5. Measure GPU inference latency under specified input resolutions.
+6. Investigate model predictions using Gradient-weighted Class Activation Mapping (Grad-CAM).
 
 ---
 
 ## 3. Dataset | Jeu de données
 
-The experiments use the **Brain Tumor Classification (MRI)** dataset published by Sartaj Bhuvaji and collaborators on Kaggle.
+The experiments use the **Brain Tumor Classification (MRI)** dataset published by Sartaj Bhuvaji on Kaggle.
 
-- Dataset: https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri
-- DOI: https://doi.org/10.34740/KAGGLE/DSV/1183165
+**Dataset source:**  
+https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri
 
-The dataset contains 3,264 images.
+**Dataset DOI:**  
+https://doi.org/10.34740/KAGGLE/DSV/1183165
 
-### Dataset distribution
+### Dataset summary
+
+| Partition | Number of images |
+|---|---:|
+| Training | 2,870 |
+| Testing | 394 |
+| **Total** | **3,264** |
+
+### Class distribution
 
 | Class | Training | Testing | Total |
 |---|---:|---:|---:|
@@ -85,179 +92,219 @@ The dataset contains 3,264 images.
 | Pituitary | 827 | 74 | 901 |
 | **Total** | **2,870** | **394** | **3,264** |
 
-### Dataset visualization
+The original Training and Testing partitions were preserved. A stratified validation subset was created from the Training partition.
 
-![Dataset distribution](assets/figures/dataset_distribution.png)
-
-### Expected local directory structure
-
-```text
-Brain-tumor-classification-mri/
-├── Training/
-│   ├── glioma_tumor/
-│   ├── meningioma_tumor/
-│   ├── no_tumor/
-│   └── pituitary_tumor/
-├── Testing/
-│   ├── glioma_tumor/
-│   ├── meningioma_tumor/
-│   ├── no_tumor/
-│   └── pituitary_tumor/
-└── ...
-```
-
-**Dataset access and licensing:** Download the dataset from its original Kaggle page and review the license and terms supplied by the dataset publisher before using or redistributing the images. The presence of a software `LICENSE` file in a project folder does not, by itself, establish redistribution rights for the MRI images.
+**Important dataset limitation:** A duplicate-content audit identified 213 identical image contents shared between the Training and Testing partitions. This potential data leakage may influence the reported test performance. Consequently, the results should not be interpreted as evidence of independent-patient generalization.
 
 ---
 
-## 4. Experimental Methodology | Méthodologie expérimentale
+## 4. Methodology | Méthodologie
 
-- The original `Training` folder contains 2,870 images.
-- The training data is split into training and validation subsets using a stratified 80%/20% split (`random_state=42`): 2,296 training images and 574 validation images.
-- The original `Testing` folder contains 394 images and is used for the reported test evaluation.
-- Weighted Cross-Entropy is used to address class imbalance.
-- No data augmentation was used in the reported experiments.
-- The best checkpoint is selected according to validation accuracy. Early stopping was not implemented.
+### 4.1 Data preprocessing
 
-### Input preprocessing
+The experimental pipeline includes:
 
-| Model | Input resolution | Preprocessing |
-|---|---|---|
-| LightweightCNN | 128 × 128 | Resize and tensor conversion |
-| MobileNetV3-Small | 224 × 224 | Pretrained ImageNet transformations |
-| ResNet18 | 224 × 224 | Pretrained ImageNet transformations |
+- Loading MRI images from the original dataset partitions.
+- Resizing images to the selected input resolution.
+- Converting images into tensors.
+- Applying the required normalization.
+- Encoding the four target classes.
+- Creating a stratified training-validation split.
 
----
+### 4.2 Training configuration
 
-## 5. Model Architectures | Architectures des modèles
+| Parameter | Configuration |
+|---|---|
+| Validation strategy | Stratified split |
+| Training-validation ratio | 80% / 20% |
+| Random state | 42 |
+| Loss function | Weighted Cross-Entropy Loss |
+| Optimizer | Adam |
+| Learning rate | 0.001 |
+| Batch size | 32 |
+| Maximum epochs | 20 |
+| LightweightCNN input size | 128 × 128 |
 
-### LightweightCNN
+The best model checkpoint was selected according to validation performance.
 
-A compact convolutional network with three convolutional blocks:
+### 4.3 Model architectures
 
-- Conv2D + Batch Normalization + ReLU + MaxPooling
-- Channel progression: 3 → 32 → 64 → 128
-- Adaptive average pooling
-- Dropout (0.3)
-- Fully connected classification layer (128 → 4)
+**LightweightCNN**
 
-**Total parameters:** 93,988
+A compact CNN developed for this project, consisting of three convolutional blocks with Batch Normalization, ReLU activation and Max Pooling, followed by Adaptive Average Pooling, Dropout and a fully connected classification layer.
 
-### MobileNetV3-Small
+**MobileNetV3-Small**
 
-- Initialized with pretrained ImageNet weights.
-- Final classification layer adapted to four classes.
-- In the main experiment, the feature extractor is frozen and the classifier is trained.
-- A separate fine-tuning experiment is also included.
+A mobile-oriented architecture designed to provide efficient feature extraction with relatively low computational requirements.
 
-**Total parameters:** 1,521,956  
-**Trainable parameters in the main frozen-feature experiment:** 594,948
+**ResNet18**
 
-### ResNet18
-
-- Initialized with pretrained ImageNet weights.
-- Final fully connected layer adapted to four classes.
-- The reported experiment trains the final classification layer.
-
-**Total parameters:** 11,178,564  
-**Trainable parameters in the reported experiment:** 2,052
-
-### Model complexity comparison
-
-| Model | Total parameters | Checkpoint size |
-|---|---:|---:|
-| LightweightCNN | 93,988 | 0.37 MB |
-| MobileNetV3-Small | 1,521,956 | 5.94 MB |
-| ResNet18 | 11,178,564 | 42.72 MB |
-
-![Model complexity comparison](assets/figures/model_complexity.png)
+A residual convolutional neural network used as a comparative reference architecture.
 
 ---
 
-## 6. Experimental Results | Résultats expérimentaux
+## 5. Experimental Results | Résultats expérimentaux
 
-The following metrics were obtained on the original `Testing` folder (394 images):
+### 5.1 Classification performance
 
-### Classification performance
+The following table reports the experimental results obtained on the supplied Testing partition.
 
-| Model | Accuracy | Balanced Accuracy | Macro F1 |
+| Model | Accuracy | Balanced Accuracy | Macro F1-score |
 |---|---:|---:|---:|
 | LightweightCNN | 45.94% | 47.62% | 43.91% |
 | MobileNetV3-Small | **76.40%** | **75.69%** | **74.14%** |
 | ResNet18 | 58.38% | 57.67% | 54.98% |
 
-### Professional performance visualization
+MobileNetV3-Small achieved the strongest classification performance among the three evaluated models.
 
-![Model performance comparison](assets/figures/model_performance.png)
+### 5.2 Model complexity
 
-### Performance summary
-
-![Experimental performance summary table](assets/figures/performance_summary_table.png)
-
-### GPU inference latency
-
-Measurements were obtained on an NVIDIA GeForce RTX 4050 Laptop GPU:
-
-| Model | Input resolution | Mean latency |
+| Model | Parameters | Checkpoint size |
 |---|---:|---:|
-| LightweightCNN | 128 × 128 | 0.5343 ± 0.0185 ms/image |
-| MobileNetV3-Small | 224 × 224 | 5.4222 ± 0.1242 ms/image |
-| ResNet18 | 224 × 224 | 2.6307 ± 0.0831 ms/image |
+| LightweightCNN | 93,988 | 0.37 MB |
+| MobileNetV3-Small | 1,521,956 | 5.94 MB |
+| ResNet18 | 11,178,564 | 42.72 MB |
 
-![GPU inference latency](assets/figures/gpu_latency.png)
+The proposed LightweightCNN has the smallest parameter count and checkpoint size, illustrating its compact architecture.
 
-**Important:** The latency measurements use different input resolutions and measure GPU forward-pass time with input tensors already on the GPU. They are not a controlled, end-to-end comparison and do not represent complete application or smartphone latency.
+### 5.3 Inference performance
 
-### Main experimental observation
+Reported GPU inference measurements at an input resolution of 128 × 128:
 
-MobileNetV3-Small obtained the highest classification scores among the three evaluated models. LightweightCNN has substantially fewer parameters and a smaller checkpoint, but its classification performance is lower. ResNet18 provides an intermediate classification result with a larger model footprint.
+| Model | Input resolution | GPU latency |
+|---|---|---:|
+| LightweightCNN | 128 × 128 | 0.5343 ms/image |
+| MobileNetV3-Small | 128 × 128 | 5.079 ms/image |
 
----
+A comparable 128 × 128 latency measurement for ResNet18 is not reported here.
 
-## 7. Explainability and Error Analysis | Explicabilité et analyse des erreurs
+### 5.4 Hardware environment
 
-Grad-CAM is used to visualize image regions that contribute to the predictions of the LightweightCNN model. The generated visualizations are intended for qualitative error analysis.
-
-The Grad-CAM outputs include:
-
-- `GradCAM_Professional_300dpi.png`
-- `GradCAM_Professional.pdf`
-- `gradcam_summary.csv`
-
-These files are generated in the `gradcam_results/` directory when the corresponding analysis script is run.
-
-Grad-CAM heatmaps do not provide clinically validated tumor boundaries, do not perform image segmentation, and must not be interpreted as diagnostic evidence.
-
----
-
-## 8. Repository Structure | Structure du dépôt
-
-The repository includes the main model, training, evaluation, visualization, and analysis scripts.
-
-| File | Purpose |
+| Component | Configuration |
 |---|---|
-| `main.py` | Main project execution script |
-| `model.py` | LightweightCNN architecture |
-| `mobilenet_model.py` | MobileNet model definition |
-| `train.py` | LightweightCNN training |
-| `train_mobilenet.py` | MobileNetV3-Small training |
-| `train_resnet18.py` | ResNet18 training |
-| `finetune_mobilenet.py` | MobileNet fine-tuning experiment |
-| `evaluate.py` | LightweightCNN evaluation |
-| `evaluate_mobilenet.py` | MobileNet evaluation |
-| `evaluate_resnet18.py` | ResNet18 evaluation |
-| `gradcam.py` | Grad-CAM analysis |
-| `requirements.txt` | Python dependencies |
-
-Additional scripts support dataset inspection, visualization, benchmarking, and environment checks.
-
-The exact set of generated figures and result files may depend on which scripts have been executed.
+| GPU | NVIDIA GeForce RTX 4050 Laptop GPU |
+| CUDA | Enabled |
+| Deep learning framework | PyTorch |
+| Acceleration | GPU-based inference |
 
 ---
 
-## 9. Installation and Usage | Installation et utilisation
+## 6. Scientific Visualizations | Visualisations scientifiques
 
-### Requirements
+The figures are intended to present the experimental findings in a consistent scientific editorial style, using a navy, turquoise and white palette.
+
+All figure files should be stored in:
+
+`assets/figures/`
+
+### Figure 1. Dataset distribution
+
+![Dataset distribution](assets/figures/01_dataset_distribution.png)
+
+*Figure 1. Distribution of MRI images across the four classes in the original Training and Testing partitions.*
+
+### Figure 2. Classification performance
+
+![Classification performance](assets/figures/02_classification_performance.png)
+
+*Figure 2. Comparison of Accuracy, Balanced Accuracy and Macro F1-score across the three evaluated models.*
+
+### Figure 3. Model complexity
+
+![Model complexity](assets/figures/03_model_complexity.png)
+
+*Figure 3. Comparison of the number of trainable parameters. A logarithmic scale is used to make the differences easier to interpret.*
+
+### Figure 4. Checkpoint size
+
+![Checkpoint size](assets/figures/04_checkpoint_size.png)
+
+*Figure 4. Comparison of the serialized model checkpoint sizes.*
+
+### Figure 5. Inference latency
+
+![Inference latency](assets/figures/05_inference_latency.png)
+
+*Figure 5. Reported GPU inference latency at 128 × 128 resolution for the models with available matching measurements.*
+
+---
+
+## 7. Model Interpretability | Interprétabilité des modèles
+
+Grad-CAM (Gradient-weighted Class Activation Mapping) was used to investigate the image regions contributing to the model's predictions.
+
+This visualization technique provides qualitative insight into the spatial activation patterns associated with the predicted classes.
+
+The analysis is intended to support model inspection and error analysis. It does not constitute a clinical validation or demonstrate that the model identifies medically meaningful regions.
+
+The generated Grad-CAM visualizations are available in the project results directory when included in the repository.
+
+---
+
+## 8. Discussion | Discussion
+
+The experiments reveal a trade-off between model compactness and classification performance.
+
+LightweightCNN achieved the lowest parameter count and checkpoint size. It also demonstrated low reported GPU inference latency at 128 × 128 resolution. However, its classification performance was substantially lower than that of MobileNetV3-Small.
+
+MobileNetV3-Small achieved the best Accuracy, Balanced Accuracy and Macro F1-score among the evaluated models, while maintaining a considerably smaller checkpoint than ResNet18.
+
+ResNet18 provided intermediate classification performance but had the largest parameter count and checkpoint size.
+
+These findings suggest that MobileNetV3-Small offers the strongest overall classification performance in the current experimental comparison. Nevertheless, the dataset's duplicate-content issue and the absence of independent-patient validation limit the conclusions that can be drawn about generalization.
+
+---
+
+## 9. Limitations | Limites de l'étude
+
+The following limitations must be considered:
+
+- The experiments use a single publicly available dataset.
+- The duplicate-content audit identified 213 identical image contents across the Training and Testing partitions.
+- The reported test results may therefore be affected by potential data leakage.
+- The dataset does not establish independent-patient separation.
+- The experiments do not constitute clinical validation.
+- GPU latency measurements depend on the hardware and benchmarking conditions.
+- Grad-CAM provides qualitative visual explanations and does not establish clinical interpretability.
+
+Further research should investigate duplicate-free partitions, patient-level separation where metadata permits, external validation datasets and deployment on resource-constrained hardware.
+
+---
+
+## 10. Project Structure | Structure du projet
+
+```text
+Brain-tumor-classification-mri/
+│
+├── Training/
+├── Testing/
+│
+├── assets/
+│   └── figures/
+│       ├── 01_dataset_distribution.png
+│       ├── 02_classification_performance.png
+│       ├── 03_model_complexity.png
+│       ├── 04_checkpoint_size.png
+│       └── 05_inference_latency.png
+│
+├── gradcam_results/
+│
+├── models/
+│
+├── train.py
+├── test.py
+├── gradcam.py
+├── benchmark.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+*Note: The structure above illustrates the intended organization. Only files actually present in the repository should be considered available.*
+
+---
+
+## 11. Technologies and Tools | Technologies et outils
 
 - Python
 - PyTorch
@@ -268,89 +315,103 @@ The exact set of generated figures and result files may depend on which scripts 
 - Matplotlib
 - Seaborn
 - Pillow
-- tqdm
+- CUDA
+- Visual Studio Code
+- Git and GitHub
 
-The project dependencies are listed in `requirements.txt`.
+---
 
-### 1. Clone the repository
+## 12. Reproducibility | Reproductibilité
 
-```bash
-git clone https://github.com/zakariamz-dev/Brain-tumor-classification-mri.git
-cd Brain-tumor-classification-mri
-```
+To reproduce the experiments:
 
-### 2. Create and activate a virtual environment
+1. Clone the repository.
+2. Prepare the dataset in the required directory structure.
+3. Install the dependencies.
+4. Verify the CUDA environment if GPU acceleration is required.
+5. Run the training and evaluation scripts.
 
-**Windows PowerShell:**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
+Install dependencies:
 
 ```bash
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Install a PyTorch and Torchvision build compatible with your operating system and hardware if the versions in the requirements file do not match your environment.
-
-### 4. Add the dataset
-
-Download the dataset from Kaggle and place the extracted `Training` and `Testing` folders in the project root, following the directory structure described above.
-
-### 5. Run the scripts
-
-Run the relevant script from the project root. For example:
-
-```bash
-python train.py
-python evaluate.py
-python gradcam.py
-```
-
-The repository also contains separate training and evaluation scripts for MobileNetV3-Small and ResNet18. Check each script's configuration before running it.
+The dataset and trained model checkpoints are not included in the repository. Users must obtain the dataset from its original source and comply with its applicable terms of use.
 
 ---
 
-## 10. Limitations and Responsible Use | Limites et utilisation responsable
+## 13. Repository and Documentation | Dépôt et documentation
 
-A duplicate-content audit found **213 unique image contents appearing in both the `Training` and `Testing` folders**. This overlap is a significant data-independence limitation and may affect the interpretation of the reported test scores.
+The source code and project documentation are available on GitHub:
 
-Consequently:
+**GitHub repository:**  
+https://github.com/zakariamz-dev/Brain-tumor-classification-mri
 
-- The reported Testing metrics are descriptive results for this dataset split.
-- They should not be treated as a reliable estimate of generalization to independent patients.
-- No patient-level independent split, external validation, prospective evaluation, or radiologist assessment was performed.
-- The project is an academic image-classification experiment, not a medical device.
-- The models must not be used to make clinical decisions or diagnose patients.
-
-Future work should prioritize patient-level separation, removal or control of duplicate content, external validation, and deployment tests under a controlled protocol.
+The repository is intended to provide access to the implementation, experimental methodology and documentation necessary to understand the project.
 
 ---
 
-## 11. Author | Auteur
+## 14. Academic Information | Informations académiques
 
-**Zakaria Kalile Mahamat**  
-Master's Student in Computer Engineering  
+**University:** Tokat Gaziosmanpaşa University  
+**Department:** Computer Engineering  
+**Project:** Brain Tumor Classification Using Lightweight Deep Learning Models  
+**Course:** Deep Learning and Its Applications
+
+**Course Instructor:** Doç. Dr. Yasemin Çetin Kaya  
+**Thesis Supervisor:** Doç. Dr. Özkan İNİK
+
+**Academic Level:** Master's Degree
+
+---
+
+## 15. Conclusion | Conclusion
+
+### English
+
+This project evaluated three deep learning architectures for the classification of brain MRI images into four categories.
+
+The experimental results demonstrate that MobileNetV3-Small achieved the highest classification performance, with an Accuracy of 76.40% and a Macro F1-score of 74.14%.
+
+The proposed LightweightCNN demonstrated a substantially smaller architecture, with 93,988 parameters and a checkpoint size of 0.37 MB. However, its classification performance remains limited in the current experimental setting.
+
+The findings highlight the importance of evaluating both predictive performance and computational efficiency when developing lightweight deep learning models.
+
+Further validation using duplicate-free and independently separated datasets is necessary before drawing conclusions about clinical applicability.
+
+### Français
+
+Ce projet a évalué trois architectures de Deep Learning pour la classification d'images IRM cérébrales en quatre catégories.
+
+Les résultats expérimentaux montrent que MobileNetV3-Small a obtenu les meilleures performances de classification, avec une Accuracy de 76,40 % et un Macro F1-score de 74,14 %.
+
+Le modèle LightweightCNN développé dans le cadre de ce projet présente une architecture nettement plus compacte, avec 93 988 paramètres et une taille de fichier de 0,37 MB. Toutefois, ses performances de classification restent limitées dans les conditions expérimentales actuelles.
+
+Ces résultats soulignent l'importance d'évaluer conjointement les performances prédictives et l'efficacité computationnelle lors du développement de modèles légers de Deep Learning.
+
+Des validations supplémentaires sur des partitions sans doublons et indépendantes sont nécessaires avant toute conclusion concernant une éventuelle application clinique.
+
+---
+
+## References | Références
+
+1. Bhuvaji, S. et al., *Brain Tumor Classification (MRI) Dataset*, Kaggle.  
+   https://doi.org/10.34740/KAGGLE/DSV/1183165
+
+2. Howard, A. et al., *Searching for MobileNetV3*, Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2019.
+
+3. He, K., Zhang, X., Ren, S., and Sun, J., *Deep Residual Learning for Image Recognition*, Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016.
+
+4. Selvaraju, R. R. et al., *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization*, International Journal of Computer Vision, 2019.
+
+---
+
+<div align="center">
+
+**Master's Research Project | Projet de recherche de Master**
+
 Tokat Gaziosmanpaşa University  
-Türkiye
+Tokat, Türkiye
 
----
-
-## 12. Citation | Citation
-
-If you use this repository in academic work, please cite the dataset and the relevant model or method publications. The dataset reference used in this project is:
-
-S. Bhuvaji et al., “Brain Tumor Classification (MRI),” Kaggle, 2020.  
-https://doi.org/10.34740/KAGGLE/DSV/1183165
-
----
-
-## Acknowledgment | Remerciements
-
-This project was developed as part of the **Deep Learning and Applications** course at Tokat Gaziosmanpaşa University.
-
-Ce projet a été réalisé dans le cadre du cours **Deep Learning and Applications (Derin Öğrenme ve Uygulamaları)** à Tokat Gaziosmanpaşa Üniversitesi.
+</div>
